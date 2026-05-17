@@ -66,6 +66,10 @@ def main():
         root_node = mind_map_engine.extract_from_trajectory(trajectory)
         print_mind_map(root_node)
 
+        # Output Skeleton Summary
+        print_info("\nGenerated Skeleton:")
+        print(mind_map_engine.summarize_nodes(root_node))
+
         # 4. Strategic Reporting Phase
         print_header("Phase 4: Strategic Reporting (BMC)", C_GREEN)
         report_generator = BMCReportGenerator(required_keywords=["cloud", "AI", "API"])
@@ -86,12 +90,17 @@ def main():
         if latest:
             print_info("Report successfully persisted to local SQLite database.")
 
-        # 6. Audio Synthesis (Mock)
-        print_header("Phase 6: Audio Synthesis", C_YELLOW)
+        # 6. Audio Synthesis Phase
+        print_header("Phase 6: Custom Node Audio Synthesis", C_YELLOW)
         tts = AudioSynthesisStack("vibevoice")
         tts.initialize()
-        audio = tts.synthesize("Synthesis complete.")
-        print_info(f"Generated audio payload: {len(audio)} bytes")
+
+        # Mapping custom voice and style to the root node
+        tts.set_node_voice(str(id(root_node)), "Morgan_Freeman_Style")
+        tts.set_node_style(str(id(root_node)), "cinematic_narrator")
+
+        audio = tts.synthesize_node(str(id(root_node)), f"Exploring {root_node.label}")
+        print_info(f"Generated audio payload with voice map: {audio}")
 
         print_header("NexusLM Workflow Completed Successfully", C_GREEN)
         sys.exit(0)
