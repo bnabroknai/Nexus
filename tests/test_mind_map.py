@@ -14,3 +14,18 @@ def test_mind_map_extraction():
     assert node.children[0].label == "First idea"
     assert "..." in node.children[1].label
     assert len(node.children[1].label) <= 50
+
+def test_summarize_nodes():
+    engine = MindMapEngine()
+    root = MindMapNode(label="Main Topic")
+    child1 = MindMapNode(label="Sub Topic 1")
+    child2 = MindMapNode(label="Sub Topic 2")
+    child1.children.append(MindMapNode(label="Sub Sub Topic 1.1"))
+    root.children.extend([child1, child2])
+
+    skeleton = engine.summarize_nodes(root)
+    assert "# Comprehensive Skeleton Outline: Main Topic" in skeleton
+    assert "## Sub Topic 1" in skeleton
+    assert "### Sub Sub Topic 1.1" in skeleton
+    assert "## Sub Topic 2" in skeleton
+    assert "-> Expansion point:" in skeleton
